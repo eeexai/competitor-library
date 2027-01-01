@@ -443,19 +443,20 @@ const iconPick=['bolt','sparkles','grid','globe','link','folder','image','type',
 function seed(){
  const P=[['p1','Map Animation','globe','cy'],['p2','Japanese Stories','book','pk'],['p3','Douyin / Chinese','flame','rd'],['p4','Wildlife','activity','em'],['p5','US Military','shield','bl'],['p6','Inspiration / Ideas','sparkles','am']].map(p=>({id:p[0],n:p[1],ic:p[2],c:p[3]}));
  const U={youtube:'https://youtube.com/@',facebook:'https://facebook.com/',tiktok:'https://tiktok.com/@'};
- const D=[['Atlas Motion','atlasmotion','youtube','1.2M','214','p1','Selected','Map Animation project ke liye. Direct competitor, hook first 3 sec me.'],
- ['GeoFlow Studio','geoflowstudio','youtube','860K','156','p1','Inspiration','Sirf inspiration: clean map transitions.'],
- ['Yokai Tales JP','yokaitalesjp','youtube','540K','98','p2','Selected','Japanese Stories ke liye. Competitor, same niche.'],
- ['Mukashi Stories','mukashistories','facebook','320K','412','p2','Inspiration','Thumbnail style inspiration, competitor nahi.'],
- ['Douyin Daily CN','douyindailycn','tiktok','2.4M','1,380','p3','Selected','Douyin / Chinese project ka main competitor.'],
- ['Hanzi Clips','hanziclips','tiktok','610K','720','p3','Rejected','Sirf reupload karte hain, skip.'],
- ['Wild Frames','wildframes','youtube','3.1M','402','p4','Selected','Wildlife project competitor. Long videos achi chalti hain.'],
- ['Safari Shorts','safarishorts','facebook','980K','1,050','p4','Inspiration','Short format inspiration.'],
- ['Frontline Files','frontlinefiles','youtube','1.8M','233','p5','Selected','US Military project competitor.'],
- ['Steel and Stripes','steelstripes','tiktok','450K','310','p5','Rejected','Quality low, reject.'],
- ['Idea Vault','ideavault','tiktok','75K','120','p6','Inspiration','Format idea: 30 sec facts.'],
- ['Story Spark','storyspark','facebook','210K','88','p6','Inspiration','Caption style inspiration.']];
- const comps=D.map((d,i)=>({id:uid(),name:d[0],user:(d[2]==='facebook'?'':'@')+d[1],plat:d[2],url:U[d[2]]+d[1],followers:d[3],videos:d[4],proj:d[5],status:d[6],note:d[7],img:'',pin:i===0||i===4,t:NOW-i*DAY*1.3,sample:true}));
+ const D=[['GeoGlobeTales','GeoGlobeTales','youtube','','','p1','Selected','Map Animation main competitor.'],
+ ['Map Facebook 1','61597699242900','facebook','','','p1','Selected','Map Animation competitor.'],
+ ['Map Daily News','61582208019640','facebook','','','p1','Selected','Map animation use karke daily news update, angle change.'],
+ ['Map Reel 1','reel/1872471660456949','facebook','','','p1','Selected','Map competitor reel.'],
+ ['Map Reel 2','reel/1189214680130464','facebook','','','p1','Inspiration','English videos, voiceover doosri language me karke YouTube upload kar sakte hain.'],
+ ['TheGeoVerse','TheGeoVerse.0','facebook','','','p1','Selected','Map competitor.'],
+ ['Conflict Atlas','conflict.atlas','facebook','','','p1','Selected','Map competitor.'],
+ ['Como Construye','comoconstruye','facebook','','','p6','Inspiration','Other language videos Hindi voiceover karke Facebook upload, acha result.'],
+ ['Spanish Page','61598105331965','facebook','','','p6','Inspiration','Spanish page, videos Hindi/English bana kar upload kar sakte hain.'],
+ ['The Qurium','thequrium0','facebook','','','p6','Inspiration','English hai, doosri language me bana sakte hain.'],
+ ['DIY8787','diy8787','facebook','','','p6','Inspiration','Spanish page, videos Hindi karke Facebook upload.'],
+ ['wrwilibio','wrwilibio','facebook','','','p6','Inspiration','Spanish page, videos Hindi karke Facebook upload.'],
+ ['Rutadorada','Rutadoradaoficial','facebook','','','p6','Inspiration','Spanish page, videos Hindi karke Facebook upload.']];
+ const comps=D.map((d,i)=>({id:uid(),name:d[0],user:(d[2]==='facebook'?'':'@')+d[1],plat:d[2],url:d[1].startsWith('reel/')?'https://facebook.com/'+d[1]:(/^\d+$/.test(d[1])?'https://facebook.com/profile.php?id='+d[1]+'&sk=reels_tab':U[d[2]]+d[1]),followers:d[3],videos:d[4],proj:d[5],status:d[6],note:d[7],img:'',pin:i===0||i===4,t:NOW-i*DAY*1.3,sample:true}));
  return{v:3,set:{sample:true},projects:P,comps,searches:[],act:[{k:'add',t:'Added Atlas Motion',s:'YouTube · Map Animation',ic:'plus',c:'pk',at:NOW-3*HR},{k:'open',t:'Opened Douyin Daily CN',s:'TikTok · Douyin / Chinese',ic:'ext',c:'cy',at:NOW-9*HR},{k:'add',t:'Added Wild Frames',s:'YouTube · Wildlife',ic:'plus',c:'pk',at:NOW-2*DAY}]}}
 let S=load();
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v===3&&Array.isArray(x.comps)&&Array.isArray(x.projects)){x.act=x.act||[];x.searches=x.searches||[];x.set=x.set||{};return x}}catch(e){}return seed()}
