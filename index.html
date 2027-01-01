@@ -460,7 +460,7 @@ function seed(){
  const comps=D.map((d,i)=>({id:uid(),name:d[0],user:(d[2]==='facebook'?'':'@')+d[1],plat:d[2],url:d[1].startsWith('reel/')?'https://facebook.com/'+d[1]:(/^\d+$/.test(d[1])?'https://facebook.com/profile.php?id='+d[1]+'&sk=reels_tab':U[d[2]]+d[1]),followers:d[3],videos:d[4],proj:d[5],status:d[6],note:d[7],img:IMGS[d[0]]||'',pin:i===0||i===4,t:NOW-i*DAY*1.3,sample:true}));
  return{v:3,set:{sample:true},projects:P,comps,searches:[],act:[{k:'add',t:'Added Atlas Motion',s:'YouTube · Map Animation',ic:'plus',c:'pk',at:NOW-3*HR},{k:'open',t:'Opened Douyin Daily CN',s:'TikTok · Douyin / Chinese',ic:'ext',c:'cy',at:NOW-9*HR},{k:'add',t:'Added Wild Frames',s:'YouTube · Wildlife',ic:'plus',c:'pk',at:NOW-2*DAY}]}}
 let S=load();
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v===3&&Array.isArray(x.comps)&&Array.isArray(x.projects)){x.act=x.act||[];x.searches=x.searches||[];x.set=x.set||{};return x}}catch(e){}return seed()}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v===99&&Array.isArray(x.comps)&&Array.isArray(x.projects)){x.act=x.act||[];x.searches=x.searches||[];x.set=x.set||{};return x}}catch(e){}return seed()}
 let _sv;function save(){clearTimeout(_sv);_sv=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage full. Use smaller pictures.','alert','am')}},100)}
 
 function ago(t){const d=Date.now()-t,m=d/MIN|0;if(m<1)return'Just now';if(m<60)return m+'m ago';const h=d/HR|0;if(h<24)return h+'h ago';const dd=d/DAY|0;return dd===1?'Yesterday':dd<30?dd+'d ago':new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
